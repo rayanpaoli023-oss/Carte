@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carte Kobalt Studio</title>
+<meta name="claude:search" content="Carte de visite recto-verso animée en 3D. On la fait glisser vers la gauche ou la droite, ou on la touche, pour la retourner. Carte bleu nuit sur fond sombre.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:radial-gradient(circle at 50% 42%,#101b3d,#04070f 70%);font-family:system-ui,sans-serif}
+#scene{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:38px;perspective:1100px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#scene:active{cursor:grabbing}
+#card{width:min(88vw,520px,110vh);aspect-ratio:321/208;position:relative;transform-style:preserve-3d;outline:none}
+.face,.edge{position:absolute;inset:0;border-radius:16px}
+.face{overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(110,150,255,.28)}
+.face img{width:100%;height:100%;display:block;pointer-events:none}
+.face i{position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(150,185,255,.22) 48%,transparent 66%);background-size:300% 100%;background-position:var(--g,100%) 0}
+#front{transform:translateZ(3px)}
+#back{transform:rotateY(180deg) translateZ(3px)}
+.edge{background:#1c2f66}
+#shadow{width:min(70vw,400px);height:18px;border-radius:50%;background:rgba(0,0,0,.65);filter:blur(14px)}
+p{color:#8393bd;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+
+body{font-family:'Instrument Sans',system-ui,sans-serif;display:flex;flex-direction:column}
+#scene{flex:1;height:auto;min-height:0;gap:30px}
+#card{width:min(92vw,540px,95vh)}
+.face{background:radial-gradient(120% 110% at 50% 25%,#14265c 0%,#0a1331 42%,#050a19 100%);border-color:rgba(130,170,255,.4);box-shadow:inset 0 1px 0 rgba(200,220,255,.25),0 0 40px rgba(40,90,255,.18)}
+.face::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(60deg,rgba(120,160,255,.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(-60deg,rgba(120,160,255,.045) 0 1px,transparent 1px 22px);mask-image:linear-gradient(135deg,#000,transparent 65%);-webkit-mask-image:linear-gradient(135deg,#000,transparent 65%)}
+.face>svg{position:relative;width:100%;height:100%;display:block;font-family:'Instrument Sans',system-ui,sans-serif}
+.brand,.name{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600}
+.pulse{transform-box:fill-box;transform-origin:center;animation:p 2.2s ease-out infinite}
+@keyframes p{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:min(92vw,540px);margin:0 auto;padding:0 0 calc(22px + env(safe-area-inset-bottom))}
+nav a,nav button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;border-radius:14px;border:1px solid rgba(110,150,255,.3);background:rgba(30,55,130,.28);color:#e8eeff;font:500 13px 'Instrument Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+nav svg{width:22px;height:22px;fill:none;stroke:#7aa2ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav [hidden]{display:none}
+#note{min-height:18px;text-align:center;font-size:12px;color:#8ea6dc;padding-bottom:6px;user-select:text}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fd0ff"/><stop offset="1" stop-color="#1f6bff"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1c6cff"/><stop offset="1" stop-color="#0631b8"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b2a9e"/><stop offset="1" stop-color="#06175c"/></linearGradient><linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a2080"/><stop offset="1" stop-color="#040d3a"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#9fb6e8"/></linearGradient><symbol id="k" viewBox="236 118 492 596"><polygon points="248,208 388,124 318,278" fill="url(#gl)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="388,124 392,420 318,278" fill="url(#gm)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="248,208 318,278 254,414" fill="url(#gd)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="318,278 392,420 254,414" fill="url(#gn)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="254,416 390,424 332,490" fill="url(#gl)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="254,416 332,490 244,692" fill="url(#gm)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="332,490 390,614 244,692" fill="url(#gn)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="390,424 390,614 332,490" fill="url(#gm)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="396,422 488,256 556,260" fill="url(#gm)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="488,256 696,130 556,260" fill="url(#gl)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="396,422 556,260 696,130" fill="url(#gm)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="396,422 696,130 566,390" fill="url(#gd)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="396,422 566,390 492,428" fill="url(#gn)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="398,424 492,428 566,462" fill="url(#gl)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="398,424 566,462 544,526" fill="url(#gl)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="398,424 544,526 486,586" fill="url(#gd)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="486,586 544,526 720,708" fill="url(#gn)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/><polygon points="544,526 566,462 720,708" fill="url(#gm)" stroke="#5aa2ff" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/></symbol></defs></svg>
+<main id="scene">
+  <div id="card" tabindex="0" role="button" aria-label="Carte de visite, toucher ou glisser pour retourner">
+    <div class="face" id="front"><svg viewBox="0 0 963 624" role="img" aria-label="Kobalt Studio, Borgo, Corse"><use href="#k" x="377" y="92" width="210" height="254"/><text x="490" y="440" text-anchor="middle" class="brand" font-size="46" letter-spacing="15" fill="url(#silver)">KOBALT STUDIO</text><path d="M400 485h180" stroke="#3f6fff" stroke-width="2" opacity=".6"/><text x="486" y="545" text-anchor="middle" font-size="24" letter-spacing="9" fill="#8ea6dc">BORGO · CORSE</text></svg><i></i></div>
+    <div class="face" id="back"><svg viewBox="0 0 963 624" role="img" aria-label="Rayan Paoli, fondateur et développeur web"><use href="#k" x="68" y="62" width="50" height="62"/><text x="140" y="104" class="brand" font-size="28" letter-spacing="8" fill="#c9d6f7">KOBALT STUDIO</text><text x="68" y="248" class="name" font-size="78" fill="url(#silver)">Rayan Paoli</text><text x="70" y="300" font-size="30" fill="#8ea6dc">Fondateur · Développeur web</text><svg x="68" y="398" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5c8cff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h4l2 5-2.500 1.500a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><text x="122" y="425" font-size="30" fill="#e8eeff">07 59 13 79 26</text><svg x="68" y="458" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5c8cff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><text x="122" y="485" font-size="30" fill="#e8eeff">KobaltStudio.corsica@gmail.com</text><svg x="68" y="518" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5c8cff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.600-7-11a7 7 0 0 1 14 0c0 5.400-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><text x="122" y="545" font-size="30" fill="#e8eeff">Borgo, Corse</text><svg x="650" y="62" width="300" height="533" viewBox="0 0 540 960"><polygon points="398,4 432,4 440,30 448,70 450,120 437,160 430,190 446,215 466,250 468,300 472,360 478,420 480,495 456,535 425,575 415,615 413,690 408,745 392,782 370,780 378,808 366,830 360,865 345,895 325,912 296,890 288,862 240,848 182,818 162,800 162,772 212,740 160,718 112,700 155,655 160,635 160,605 90,615 85,580 135,540 132,505 72,480 70,450 80,430 65,425 122,408 68,372 62,352 100,330 112,292 135,245 170,226 210,212 260,203 285,162 312,153 378,180 390,140 377,100 385,60 396,30" fill="#2a5cff" fill-opacity=".10"/><polygon points="398,4 432,4 440,30 448,70 450,120 437,160 430,190 446,215 466,250 468,300 472,360 478,420 480,495 456,535 425,575 415,615 413,690 408,745 392,782 370,780 378,808 366,830 360,865 345,895 325,912 296,890 288,862 240,848 182,818 162,800 162,772 212,740 160,718 112,700 155,655 160,635 160,605 90,615 85,580 135,540 132,505 72,480 70,450 80,430 65,425 122,408 68,372 62,352 100,330 112,292 135,245 170,226 210,212 260,203 285,162 312,153 378,180 390,140 377,100 385,60 396,30" fill="none" stroke="#4d7dff" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 21" stroke-linejoin="round"/><circle class="pulse" cx="425" cy="253" r="38" fill="none" stroke="#6f9bff" stroke-width="5"/><circle cx="425" cy="253" r="36" fill="#0a1330" stroke="#4d7dff" stroke-width="6"/><circle cx="425" cy="253" r="18" fill="#fff"/></svg></svg><i></i></div>
+  </div>
+  <div id="shadow"></div>
+  <p>Glisse pour retourner</p>
+</main>
+<div id="note" role="status"></div><nav><a href="tel:+33759137926" id="call"><svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.500 1.500a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>Appeler</a><a href="mailto:KobaltStudio.corsica@gmail.com" id="mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-mail</a><button id="save" type="button"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>Enregistrer</button></nav>
+<script>
+const scene=document.getElementById('scene'),card=document.getElementById('card'),shadow=document.getElementById('shadow');
+for(let z=-2;z<=2;z++){const e=document.createElement('div');e.className='edge';e.style.transform=`translateZ(${z}px)`;card.prepend(e);}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let angle=calm?0:-360,target=0,vel=0,tilt=0,tiltT=0,drag=null;
+scene.addEventListener('pointerdown',e=>{scene.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,start:angle,from:target,lx:e.clientX,lt:e.timeStamp,v:0,moved:false};vel=0;});
+scene.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.moved=true;
+  angle=drag.start+dx/card.offsetWidth*200;tiltT=Math.max(-14,Math.min(14,(drag.y-e.clientY)/12));
+  const dt=e.timeStamp-drag.lt;if(dt>0)drag.v=(e.clientX-drag.lx)/dt;drag.lx=e.clientX;drag.lt=e.timeStamp;});
+function release(e){if(!drag)return;
+  if(e.type==='pointerup'&&!drag.moved){target=drag.from+180;}
+  else{const fling=e.timeStamp-drag.lt<100?drag.v:0;
+    let t=Math.round((angle+fling*140)/180)*180;
+    target=Math.max(drag.from-180,Math.min(drag.from+180,t));}
+  drag=null;tiltT=0;}
+scene.addEventListener('pointerup',release);scene.addEventListener('pointercancel',release);
+addEventListener('keydown',e=>{if(e.target.closest('a,button'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){target+=180;e.preventDefault();}if(e.key==='ArrowLeft'){target-=180;e.preventDefault();}});
+function frame(t){
+  if(!drag){if(calm){angle=target;}else{vel=(vel+(target-angle)*.035)*.8;angle+=vel;}}
+  tilt+=(tiltT-tilt)*.12;
+  const idle=calm||drag?0:Math.sin(t/1400);
+  card.style.transform=`translateY(${idle*5}px) rotateX(${tilt+idle*1.5}deg) rotateY(${angle+idle*3}deg)`;
+  card.style.setProperty('--g',(100-((((angle+idle*25)%180)+180)%180)/1.8)+'%');
+  shadow.style.transform=`scaleX(${.35+.65*Math.abs(Math.cos(angle*Math.PI/180))})`;
+  requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+
+const VCF=['BEGIN:VCARD','VERSION:3.0','N:Paoli;Rayan;;;','FN:Rayan Paoli','ORG:Kobalt Studio','TITLE:Fondateur, développeur web','TEL;TYPE=CELL:+33759137926','EMAIL:KobaltStudio.corsica@gmail.com','ADR;TYPE=WORK:;;;Borgo;;;France','END:VCARD'].join('\r\n');
+const save=document.getElementById('save'),note=document.getElementById('note');
+let dl=null;
+if(window.claude&&claude.use){save.hidden=true;claude.use('downloads').then(d=>{dl=d;save.hidden=!d;});}
+save.addEventListener('click',async()=>{
+  if(dl){try{await dl.save({filename:'Rayan-Paoli.vcf',data:VCF});}catch(e){note.textContent='Contact non enregistré.';}return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([VCF],{type:'text/vcard'}));a.download='Rayan-Paoli.vcf';document.body.append(a);a.click();a.remove();});
+document.getElementById('call').addEventListener('click',()=>note.textContent='07 59 13 79 26');
+document.getElementById('mail').addEventListener('click',()=>note.textContent='KobaltStudio.corsica@gmail.com');
+</script></body></html>
